@@ -1,31 +1,105 @@
-# Workshop Skills xpp
+# Workshop Skills xpp · 亚马逊新品开发助手
 
-## 安装与使用
+**想在亚马逊美国站或英国站做一款新品，第一笔钱该不该花在打样上？** 这套工具帮你把市场数据、买家经历、产品方案和成本放在一起比较，让团队看清哪些判断有依据、哪些还得验证。
+
+这里的 Skill 是一份给 Codex 的工作说明，配有处理资料的脚本或模板。仓库里有 11 个 Skill，平时只需告诉「新品开发总入口」你想解决什么问题。它会按任务安排分工，把进度、原始资料和结论放在同一个项目文件夹里。
+
+- **只有一个想法**，可以从头研究，默认做到第一次立项讨论所需的材料。
+- **只想解决一个问题**，可以单独查竞品、研究买家为什么放弃购买，或拿已有报价重算利润。
+- **已经在做产品**，可以接着记录打样结果、上市表现和实际收支，回头检查最初的判断。
+
+## 第一次使用
 
 1. 解压后，将本目录内的 **11 个 `workshop-…-xpp` 文件夹** 一起复制到 `~/.agents/skills/` 或项目的 `.agents/skills/`。保持各文件夹并列，每个目录内都有一份 `SKILL.md`。已有同名目录时先核对版本，避免覆盖本地修改。
 2. 新开 Codex 会话，调用 [新品开发总入口](workshop-product-development-xpp/SKILL.md)。也可以单独调用下表中的任一成员。
 3. 将案例、原件、导出文件和本地网站放在技能目录外。使用自己的数据源和授权，账号凭据由本机工具管理。
 
-可以先验证离线开案流程。
+### 先试一次，不联网、不花数据查询点数
 
-> 使用 $workshop-product-development-xpp 在当前项目新建一个美国站调味料分装示例，只初始化案例并检查状态，不联网、不采集、不部署。
+在 Codex 中粘贴下面这句话。本文用「随餐携带调味料」举例，所有情境都是演示，未引用实际调研结果。
+
+> 使用 $workshop-product-development-xpp 在当前项目的 cases/调味料示例 下新建美国站案例，币种美元。想研究带饭时怎么携带少量调味料，暂定每套两个分装盒。只建档和检查进度，不联网、不采集、不部署网站。告诉我文件存在哪里、还缺哪些资料。
+
+完成后，打开案例文件夹就能看到项目基本信息（`project.json`）、这次要解决的问题（`brief.json`）和存放研究资料的目录。此时出现待补项（`pending`）很正常，建档这一步还没有查商品或生成研究结论。
+
+### 准备做真实研究时
+
+把**站点、使用场景、每套卖什么、观察时间、这次要做的决定**说清楚。不确定的内容可以先写「待定」。例如接着说：
+
+> 使用 $workshop-product-development-xpp 继续 cases/调味料示例。看美国站最近三个完整自然月，比较单盒和两盒装，判断哪个值得打样。先列出准备查的商品范围、买家问题、需要我提供的资料，以及预计查询次数和费用。等我确认后再付费取数。
+
+## 从想法到开会，中间发生了什么？
+
+### 1. 先确定哪些商品值得比较
+
+假设要解决的是「带饭时单独装一点酱汁」。分装盒可以直接比较，带酱料格的饭盒可能是替代方案，厨房里的大调料罐则要看用途。先把这些边界写下来，避免把名字相似、用途不同的商品混在一起算销量。
+
+### 2. 同时查市场和买家，两边互相检查
+
+| 研究方向 | 怎么做 | 你能看到什么 |
+| --- | --- | --- |
+| 市场上有哪些选择？ | 从几个搜索词找商品，按站点和具体款式编号（子 ASIN）去重，查看商品页，逐款判断是否相关。再查入选商品还会被哪些词搜到，用新词找下一批。 | 每轮搜到了什么、哪些商品被采纳或排除、可比款的价格和月销量，以及哪些月份缺数据。 |
+| 买家实际怎么解决问题？ | 一路向亚马逊购物助手提问，另一路独立查找网上的使用经历。再对照两边材料，追问买家在什么情况下改用别的办法，甚至放弃购买。 | 消费者需求报告、原始问答、来源和反例。购物助手的回答提供线索，不能当作买家本人接受了访谈。 |
+
+例如，假如有人说「我一直用家里的小果酱瓶」，就值得追问为什么沿用旧瓶、在什么情况下才愿意换。市场研究也可以据此补查替代品。搜索结果里的商品不会全部计入竞品，样本销量也不能直接当作整个市场的销量。
+
+### 3. 找没参与原判断的人或独立代理复核
+
+假如研究提出「买家愿意为防漏多付钱」，复核者会回看原文。有人抱怨漏汁，只能说明遇到了麻烦。要判断愿意多付多少钱，还需要看到带价格的选择或购买依据。证据不足的问题会退回补查，其他问题可以继续。通过复核的结论、适用条件和反例会整理成可离线搜索的品类百科。
+
+### 4. 把想法变成可以比较的方案，再算两笔账
+
+每个方案都写清谁买、谁用、每套件数、关键规格、取舍和最不利的证据。例如，单盒和两盒装要按实际销售单位比较，卖出一套两盒装，销量按一套计。
+
+- **看竞品**：按具体款式和月份，结合销量、售价和成本假设估算毛利。竞品的真实内部成本通常未知，需要标清假设。
+- **看自己**：用供应商报价、平台费用、备货和补货时间估算首年利润，再按付款与回款日期看资金缺口。即使全年预计赚钱，也可能在第一批货回款前就要付第二批货款。
+
+没有报价时，可以先列出待询价项，或按明确假设试算。拿到新报价后再更新测算和会议材料。
+
+### 5. 让团队决定下一步
+
+第一次立项讨论可以用一页摘要、方案对照、主持稿和个人判断页。比如团队可以决定「只打样，先测装酱汁后倒置是否漏液」，再写清预算、负责人和期限。**是否打样、下首单或停止投入，由团队决定。** 后续可按实际进展记录样品测试、买家选择、上市表现和经营结果，发现原判断有误时再更新相关报告。
+
+## 结果在哪里？下次怎么继续？
+
+完成哪些阶段，就查看对应材料。以下路径都从你的案例文件夹开始。
+
+| 想看什么 | 打开什么 |
+| --- | --- |
+| 市场、竞品和替代品 | `market/市场报告.md`、`market/替代专题.md`，也可按轮导出 Excel |
+| 买家需求和依据 | `consumer/消费者需求报告.md`、`维基百科/index.html` |
+| 备选产品和投入 | `candidates/候选画像.md`、`economics/两套测算.md`、`economics/自营现金事件.csv` |
+| 第一次会议和后续记录 | `review/`、`lifecycle/` |
+
+完成检查后，还可以用「本地研究项目馆」把报告、表格和百科放到一个网页里浏览。网站默认只在自己的电脑上打开，分享这个 GitHub 仓库不会把本地研究资料一起发布。
+
+关闭会话后，进度保留在磁盘上。下次可以直接说：
+
+> 使用 $workshop-product-development-xpp 继续 cases/调味料示例。先检查已保存的原始资料、进度和待补项。上次已提交但没有取回结果的查询，先核对是否扣点，不要重复付费查询。
+
+## 11 个 Skill 分别做什么？
+
+需要单独处理某一步时，可以把下面的调用名和具体任务一起发给 Codex。点击任务名可查看详细说明。
 
 | 任务 | 调用名 |
 | --- | --- |
-| 开案、阶段交接与验收 | `$workshop-product-development-xpp` |
-| 逐轮市场研究 | `$workshop-market-research-xpp` |
-| 消费者研究与统筹 | `$workshop-consumer-research-xpp` |
-| 购物助手访谈 | `$workshop-shopping-assistant-xpp` |
-| 互联网取证 | `$workshop-web-research-xpp` |
-| 独立复核 | `$workshop-research-review-xpp` |
-| 品类百科 | `$workshop-wiki-xpp` |
-| 候选画像 | `$workshop-product-concepts-xpp` |
-| 经营测算 | `$workshop-product-economics-xpp` |
-| 首次立项评审 | `$workshop-first-review-xpp` |
-| 本地研究项目馆 | `$workshop-local-portal-xpp` |
+| [开案、阶段交接与验收](workshop-product-development-xpp/SKILL.md) | `$workshop-product-development-xpp` |
+| [逐轮市场研究](workshop-market-research-xpp/SKILL.md) | `$workshop-market-research-xpp` |
+| [消费者研究与统筹](workshop-consumer-research-xpp/SKILL.md) | `$workshop-consumer-research-xpp` |
+| [购物助手访谈](workshop-shopping-assistant-xpp/SKILL.md) | `$workshop-shopping-assistant-xpp` |
+| [互联网取证](workshop-web-research-xpp/SKILL.md) | `$workshop-web-research-xpp` |
+| [独立复核](workshop-research-review-xpp/SKILL.md) | `$workshop-research-review-xpp` |
+| [品类百科](workshop-wiki-xpp/SKILL.md) | `$workshop-wiki-xpp` |
+| [候选画像](workshop-product-concepts-xpp/SKILL.md) | `$workshop-product-concepts-xpp` |
+| [经营测算](workshop-product-economics-xpp/SKILL.md) | `$workshop-product-economics-xpp` |
+| [首次立项评审](workshop-first-review-xpp/SKILL.md) | `$workshop-first-review-xpp` |
+| [本地研究项目馆](workshop-local-portal-xpp/SKILL.md) | `$workshop-local-portal-xpp` |
 
 ## 运行条件
 
+仓库提供工作方法、脚本和模板。只想建档、查看已有资料或重新计算，可以先用离线环境。要查实时商品、做新访谈或导出特定格式，再按需准备下面的工具。
+
+- 真实市场查询按约定站点和月份使用西柚数据服务。查询前分开估算每次调用消耗的点数和整个任务的查询次数，确认付费范围。缺少授权时，可先整理已有材料并列出资料缺口。
 - 离线处理使用 Python 3.9 或更高版本、SQLite 和 POSIX 文件锁，适用于 macOS 或 Linux。各成员文档中的命令以该成员目录为起点。
 - 实时研究需要已授权的浏览器和相应数据服务。接口、权限、额度与费用按使用者的账户核对。市场批采需自行配置兼容 V3.0 的采集器，通过 `--collector` 和 `--python` 指定，也可用 `copy-import` 导入兼容的已有原件。详见[逐轮市场调研](workshop-market-research-xpp/references/rounds.md)。
 - Excel 导出使用 Node.js 和 `@oai/artifact-tool`，可用 `--node` 和 `--artifact-module` 指定。首评 PDF 导出需 ReportLab。本地网站使用[项目馆](workshop-local-portal-xpp/SKILL.md)随附模板及依赖清单，默认只监听本机。
