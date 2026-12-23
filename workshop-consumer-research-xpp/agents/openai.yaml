@@ -1,0 +1,4 @@
+interface:
+  display_name: "Workshop 消费者研究主编 xpp"
+  short_description: "主持消费者研究，以实际购买与使用经历改题、补证并交独立复核"
+  default_prompt: "使用 $workshop-consumer-research-xpp，结合购物助手和互联网原件推进消费者研究，登记改题或停止依据并分题交复核。"

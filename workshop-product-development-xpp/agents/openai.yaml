@@ -1,0 +1,7 @@
+interface:
+  display_name: "Product Workshop · 新品开发全流程 xpp"
+  short_description: "组织新品逐轮市场调研与首评，接续打样、首批决定、上市和经营复盘"
+  default_prompt: "使用 $workshop-product-development-xpp，从指定方向启动或接续新品开发，按当前阶段交付市场调研或首次立项评审材料。"
+
+policy:
+  allow_implicit_invocation: true

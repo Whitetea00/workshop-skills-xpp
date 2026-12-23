@@ -1,0 +1,4 @@
+interface:
+  display_name: "Workshop 购物助手访谈 xpp"
+  short_description: "完成或恢复一场亚马逊购物助手访谈，保留原问答，复核重要主张与例外"
+  default_prompt: "使用 $workshop-shopping-assistant-xpp，按项目站点与本场任务记录和审校一次购物助手访谈。"

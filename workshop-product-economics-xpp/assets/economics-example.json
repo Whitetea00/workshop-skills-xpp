@@ -1,0 +1,26 @@
+{
+  "note": "全为合成夹具，仅用于离线验算。直接复制到真实案例前清除所有示例值。",
+  "profiles": [{
+    "id":"演示款",
+    "pack":"一套两片及固定件",
+    "decision":"合成夹具，演示在同销售包下比较批量与上市日期。",
+    "counterevidence":"另一可用结构可省一次安装；是否改变取舍需实测。",
+    "factory":{"evidence":"夹具制造假设F","components":[{"cost":[1.6,1.8],"evidence":"夹具材料人工包装F1"}],"factory_margin":[0.2,0.25]},
+    "quotes":[{"comparable":true,"evidence":"夹具折算报价Q1","min_units":20,"max_units":49,"unit_price":[2,2.5]},{"comparable":true,"evidence":"夹具批量价Q2","min_units":50,"unit_price":[1.9,2.3]}],
+    "early":{"coverage":"首批订金尾款及运费、下一次整批订金，都是合成条件。","events":[{"date":"2030-01-01","batch":"首批订金","delta":-20,"evidence":"夹具E1"},{"date":"2030-01-10","batch":"首批尾款和运费","delta":-50,"evidence":"夹具E2"},{"date":"2030-01-15","batch":"首笔回款","delta":30,"evidence":"夹具E3"},{"date":"2030-01-18","batch":"下一批订金","delta":-25,"evidence":"夹具E4"}]},
+    "competitors":[
+      {"child":"DEMOCHILD1","parent":"DEMOPARENT","month":"2030-01","evidence":"夹具C1","basis":"child_calendar_month_refunds_excluded","units":10,"revenue":120,"included_tax_rate":0.2,"comparable_order_units":20,"commission_per_unit":1,"fba_per_unit":2,"freight_per_unit":0.5,"storage_per_unit":[0,0.1],"other_per_unit":0,"fee_evidence":"夹具费卡C2"},
+      {"child":"DEMOCHILD1","parent":"DEMOPARENT","month":"2030-02","evidence":"夹具C3 缺销售额","basis":"child_calendar_month_refunds_excluded","units":10,"revenue":null,"fee_evidence":"夹具费卡C2"}
+    ],
+    "scenarios":[{
+      "name":"准时",
+      "evidence":"夹具S1，单月均匀需求、退款货物全部损失，费用汇总为每发货套。所有量、价、批量和日期均为可替换合成参数。",
+      "window_start":"2030-02-01","first_available":"2030-02-01","last_order_date":"2030-04-30","lead_days":12,"transit_days":4,"payout_days":15,
+      "deposit_fraction":0.3,"first_batch":20,"reorder_batch":20,"moq":20,"order_multiple":5,"purchase_endpoint":"mid","freight_per_unit":0.5,
+      "startup":30,"fixed":1,"net_price":10,"commission_per_unit":1,"fba_per_unit":2,"refund_fraction":0.05,"return_loss_per_shipped":0.1,"ad_per_unit":0.5,"storage_per_unit_month":0.02,
+      "demand":[15,30,10,0,0,0,0,0,0,0,0,0],"disposal":{"month":5,"fraction":1,"net_recovery_per_unit":0,"fee_per_unit":0.2},
+      "profit_target":0,"cash_limit":400,"capital_horizon":"合成团队限期150天",
+      "alternatives":[{"name":"延误可售","first_available":"2030-03-01"},{"name":"较好且整批补货","demand":[25,55,15,0,0,0,0,0,0,0,0,0]},{"name":"较大首单","first_batch":50}]
+    }]
+  }]
+}

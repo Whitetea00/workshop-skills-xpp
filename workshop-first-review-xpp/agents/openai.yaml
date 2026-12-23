@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Workshop · 首次立项评审 xpp"
+  short_description: "从候选和两套账准备首评材料，让团队核实关键反例并决定下一笔验证投入"
+  default_prompt: "使用 $workshop-first-review-xpp，用本案的市场、消费者、候选和经营材料准备第一次立项评审会。"

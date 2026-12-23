@@ -1,0 +1,4 @@
+interface:
+  display_name: "Workshop · 品类 Wiki 出版 xpp"
+  short_description: "用审定版本生成可离线核查消费者选择、产品使用和机会判断的品类百科"
+  default_prompt: "使用 $workshop-wiki-xpp 为案例出版品类百科，并核查手机上的检索、反例、改判理由与原件回链。"

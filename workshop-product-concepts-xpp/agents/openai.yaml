@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Workshop · 候选画像 xpp"
+  short_description: "从市场和买家证据整理可比较的候选，交付销售包装、反例和优先验证问题"
+  default_prompt: "使用 $workshop-product-concepts-xpp，根据本案市场和消费者研究，制作可比较的候选画像与最强反例。"

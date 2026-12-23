@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% macro cell(value) -%}
+  {% if value is not none and value != '' %}{{ value }}{% else %}<span class="emptycell" aria-label="无数据">—</span>{% endif %}
+{%- endmacro %}
+{% macro grid(title, rows, fields, ids, enums={}) -%}
+  <div class="gridscroll round-grid" tabindex="0" aria-label="{{ title }}，可横向滚动">
+    <table class="marketgrid"><caption>{{ title }}</caption><thead><tr>
+      {% for field in fields %}<th scope="col">{{ field }}</th>{% endfor %}
+    </tr></thead><tbody>
+      {% for row in rows %}<tr>
+        {% for prop in ids %}
+        <td>{% if prop in enums %}{{ cell(enums[prop].get(row.get(prop), row.get(prop))) }}{% else %}{{ cell(row.get(prop)) }}{% endif %}</td>
+        {% endfor %}
+      </tr>{% else %}<tr><td colspan="{{ fields|length }}">暂无记录。</td></tr>{% endfor %}
+    </tbody></table>
+  </div>
+{%- endmacro %}
+{% block body %}
+  {% set requests = {'not_sent':'未发送','unverified':'历史发送情况未核实','unsent':'未发送','pending':'未发送','planned':'未发送','sent':'已发送，结果待核','submitted':'已发送，结果待核','uncertain':'已发送，结果待核','saved':'原件已保存','failed':'原件待核','retryable':'已核实可重试'} %}
+  {% set route_states = {'searching':'取数中','reviewing':'商品采集或判断进行中','reversing':'反查进行中','new_words':'已找到新的达标词','no_new_words':'没有新词'} %}
+  {% set market_states = {'continue':'仍需可比扩样','pending':'待补证','limited':'仅能提供有限估算','closed':'市场估算达到收轮标准'} %}
+  {% set user_states = {'active':'进行中','user_ended':'用户主动结束实验'} %}
+  <div class="section"><h2>市场调研轮次</h2>
+    {% if current %}<form aria-label="选择轮次">
+      <label for="round">轮次</label><select id="round" name="round">
+        {% for row in rounds %}<option value="{{ row.round }}" {{ 'selected' if row.round == current.round }}>第 {{ row.round }} 轮 · {{ row.month }}</option>{% endfor %}
+      </select>
+      {% if aba_word %}<input type="hidden" name="aba_word" value="{{ aba_word }}">{% endif %}
+      <button>切换</button>
+    </form>{% endif %}
+  </div>
+  {% if current %}
+    <p class="round-context">{{ current.site }}　·　统计月 {{ current.month }}　·　品类定义 {{ current.version }}</p>
+    <dl class="round-metrics">
+      {% for key, label in [
+        ('words_total','本轮登记词数'),('words_queried','本轮查询词数'),('returned','本轮返回记录'),('unique_products','本轮去重商品'),
+        ('new_products','本轮新增'),('cumulative_products','累计商品'),('include','新增采纳'),('exclude','新增排除'),
+        ('pending','新增待核'),('reverse_planned','反查计划款数'),('reverse_completed','反查完成款数'),('next_words','下一轮待查词')
+      ] %}
+        <div><dt>{{ label }}</dt><dd>{{ cell(current.get(key)) }}</dd></div>
+      {% endfor %}
+    </dl>
+    <div class="round-status">
+      <dl>
+        <dt>扩词路线</dt><dd>{{ cell(route_states.get(current.route_state, current.route_state)) }}</dd>
+        <dt>市场估算</dt><dd>{{ cell(market_states.get(current.market_state, current.market_state)) }}
+          {% if current.get('market_reasons') %}<details><summary>查看判断依据</summary>{{ current.market_reasons|join('。') }}。</details>{% endif %}
+        </dd>
+        <dt>用户收尾</dt><dd>{{ cell(user_states.get(current.user_state, current.user_state)) }}{% if current.reason %} · {{ current.reason }}{% endif %}</dd>
+        <dt>数据缺口</dt><dd>新增文案缺口 {{ cell(current.get('copy_missing')) }} 款 · 未打标 {{ cell(current.get('unjudged')) }} 款
+          {% if unfinished %}<details><summary>反查待核子款（{{ unfinished|length }} 款）</summary>{{ unfinished|join('、') }}</details>{% endif %}
+        </dd>
+        <dt>反查记录</dt><dd>原始商品词 {{ cell(current.get('reverse_raw_rows')) }} 条 · 按来源词展开 {{ cell(current.get('reverse_expanded_rows')) }} 条</dd>
+      </dl>
+    </div>
+
+    <section aria-labelledby="source-title">
+      <div class="section"><h2 id="source-title">来源词与覆盖</h2>
+        {% if words %}<form aria-label="选择来源搜索词">
+          <input type="hidden" name="round" value="{{ current.round }}">
+          {% if aba_word %}<input type="hidden" name="aba_word" value="{{ aba_word }}">{% endif %}
+          <label for="source">来源搜索词</label><select id="source" name="source">
+            {% for word in words %}<option value="{{ word }}" {{ 'selected' if word == source }}>{{ word }}</option>{% endfor %}
+          </select>
+          <button>查看</button>
+        </form>{% endif %}
+      </div>
+      {% if source %}
+        <p class="round-context">找商品 {{ cell(requests.get(search.get('state'), search.get('state'))) }}
+          · 实收 {{ cell(search.get('returned')) }} 条 · 有效自然位子款 {{ cell(search.get('ranked')) }} 款 · 实际扣点 {{ cell(search.get('points')) }}
+        </p>
+        {% if source_group %}
+          <p class="round-context">计划反查 {{ cell(source_group.get('planned')) }} 款 · 实收 {{ cell(source_group.get('completed')) }} 款
+            {% if source_group.completed == 0 %}· 覆盖分母留空{% elif source_group.completed < source_group.planned %}· 临时分母 {{ source_group.completed }}{% else %}· 覆盖分母 {{ source_group.completed }}{% endif %}
+          </p>
+        {% endif %}
+        <h3>关键词自然位</h3>
+        {{ grid('关键词自然位', rankings, ['子 ASIN','排名观测日','自然位','统计月','实际查询日'], ['asin','rank_date','rank','month','queried_on']) }}
+        <h3>入选反查子款</h3>
+        {{ grid('入选反查子款', samples, ['子 ASIN','来源词自然位','来源词排名观测日','原件状态'], ['asin','source_rank','rank_date','state'], {'state':requests}) }}
+        <h3>反查候选词</h3>
+        {% set coverage_rows = [] %}
+        {% for row in candidates %}
+          {% set coverage = row.hits|string ~ '/' ~ row.sample|string if row.sample else none %}
+          {% set candidate_state = '历轮已搜' if row.already_searched else '达标' if row.qualified else '覆盖不足' if row.sample else none %}
+          {% set _ = coverage_rows.append(dict(row,coverage=coverage,candidate_state=candidate_state)) %}
+        {% endfor %}
+        {{ grid('反查候选词', coverage_rows, ['候选词','覆盖（命中/实收）','计划款数','筛选'], ['keyword','coverage','planned','candidate_state']) }}
+        <h3>反查词与自然流量</h3>
+        {{ grid('反查词与自然流量', reverse_details,
+          ['子 ASIN','反查词','自然流量','自然流量占比（原值）','反查词自然位','排名观测日','流量统计月','实际反查日'],
+          ['asin','keyword','traffic','share','rank','rank_date','month','queried_on']) }}
+      {% else %}<p>本轮尚未登记来源搜索词。</p>{% endif %}
+    </section>
+  {% else %}<p>项目尚未开轮。</p>{% endif %}
+
+  <section aria-labelledby="aba-title">
+    <div class="section"><h2 id="aba-title">ABA 周趋势</h2>
+      {% if aba_words %}<form aria-label="选择 ABA 关键词" action="#aba-title">
+        {% if current %}<input type="hidden" name="round" value="{{ current.round }}">{% endif %}
+        {% if source %}<input type="hidden" name="source" value="{{ source }}">{% endif %}
+        <label for="aba-word">关键词</label><select name="aba_word" id="aba-word">
+          {% for word in aba_words %}<option value="{{ word }}" {{ 'selected' if word == aba_word }}>{{ word }}</option>{% endfor %}
+        </select>
+        <button>查看</button>
+      </form>{% endif %}
+    </div>
+    {% if aba_history %}
+      {% for batch in aba_batches %}
+        <p class="round-context">ABA 批次 {{ cell(batch.get('start_week')) }} 至 {{ cell(batch.get('end_week')) }}
+          · 查询日 {{ cell(batch.get('queried_on')) }} · 实际扣点 {{ cell(batch.get('points')) }}
+        </p>
+      {% endfor %}
+      <p class="round-context">周搜索量 · {{ aba_history[0].week_start }} 至 {{ aba_history[-1].week_end }}</p>
+      <div class="aba-chart" aria-hidden="true">
+        {% for row in aba_history %}<div class="{{'aba-missing' if row.volume is none else 'aba-bar'}}" style="--bar-height:{{row.bar_height}}%" title="{{row.week_start}} · {{row.volume if row.volume is not none else '缺值'}}"></div>{% endfor %}
+      </div>
+      {{ grid('ABA 逐周数据', aba_history, ['报告周起日','报告周止日','周搜索量','ABA 排名'], ['week_start','week_end','volume','rank']) }}
+    {% else %}<p>尚无已入库的 ABA 周数据。</p>{% endif %}
+  </section>
+{% endblock %}

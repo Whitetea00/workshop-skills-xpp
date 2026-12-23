@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Workshop · 市场研究 xpp"
+  short_description: "逐轮获取商品、审定与反查扩词，交付可接续的 SQLite 市场研究"
+  default_prompt: "使用 $workshop-market-research-xpp，核对品类、站点和月份，按已保存结果继续市场调研，导出 SQLite 投影与 Excel。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Workshop · 独立研究复核 xpp"
+  short_description: "核对开题、两路研究与原件，退回补证并向百科和候选签发同版依据"
+  default_prompt: "使用 $workshop-research-review-xpp，独立审查本案准备发表的消费判断，给出按题退补或审定结果。"

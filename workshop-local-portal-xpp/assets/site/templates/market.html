@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block body %}
+{% set params={'table':table,'q':q,'decision':decision} %}
+{% set viewparams=dict(params,fullscreen=1) if fullscreen else params %}
+{% set toggleparams=dict(params,sort=sort,order=order,page=page) %}
+<div class="market">
+  <aside>{% for t,label in tables.items() %}<a href="?table={{t}}" class="{{'active' if t==table}}">{{label}}</a>{% endfor %}</aside>
+  <section>
+    <div class="section">
+      <div>{% if fullscreen %}<small>{{p.site}} · {{p.name}}</small>{% endif %}<h2>{{tables[table]}} <em>{{total}} 条</em></h2></div>
+      <a class="view-toggle" id="view-toggle" href="?{{urlencode(toggleparams if fullscreen else dict(toggleparams,fullscreen=1))}}">{{'退出全屏' if fullscreen else '全屏查看'}}</a>
+    </div>
+    <form class="gridfilters">
+      {% if fullscreen %}<input type="hidden" name="fullscreen" value="1">{% endif %}
+      <input type="hidden" name="table" value="{{table}}"><input type="hidden" name="sort" value="{{sort}}"><input type="hidden" name="order" value="{{order}}">
+      <input name="q" value="{{q}}" placeholder="搜索编号或内容" aria-label="搜索编号或内容">
+      {% set decisions={'include':'纳入','exclude':'排除','uncertain':'待核','pending':'待核'} %}
+      {% if choices %}<select name="decision" aria-label="筛选判断"><option value="">全部判断</option>{% for v in choices %}<option {{'selected' if decision==v}} value="{{v}}">{{decisions.get(v,v)}}</option>{% endfor %}</select>{% endif %}
+      <button>查询</button>{% if q or decision %}<a href="?table={{table}}{{'&fullscreen=1' if fullscreen}}">清除筛选</a>{% endif %}
+    </form>
+    <div class="gridscroll" tabindex="0" aria-label="{{tables[table]}}数据，可横向滚动">
+      <table class="marketgrid"><caption>{{tables[table]}}数据</caption><thead><tr>
+        {% for col in columns %}
+        <th scope="col" {% if col==sort %}aria-sort="{{'descending' if order=='desc' else 'ascending'}}"{% endif %}>
+          <a href="?{{urlencode(dict(viewparams,sort=col,order='desc' if col==sort and order!='desc' else 'asc'))}}">{{'ASIN' if col=='key' and table=='product' else labels.get(col,col)}} {{('↓' if order=='desc' else '↑') if col==sort else '↕'}}</a>
+        </th>
+        {% endfor %}
+      </tr></thead><tbody>
+        {% for key,d,src in items %}<tr>{% for col in columns %}
+          {% set v=d.get(col) if flat else key if col=='key' else src if col=='attempt' else d.get(col) %}
+          <td class="{{'longcell' if col in ('title','reason','quote','time_scope','conclusion','constraints','scope','gap','next') else ''}}">
+            {% if loop.first and not flat %}<a href="{{p.base}}/record?{{urlencode({'table':table,'key':key})}}">{{v if v is not none and v!='' else '查看记录'}} ↗</a>
+            {% elif v is none or v=='' %}<span class="emptycell" aria-label="无数据">—</span>
+            {% elif col=='decision' %}{{decisions.get(v,v)}}
+            {% elif v is mapping or (v is sequence and v is not string) %}{{v|join('、') if v is not mapping else v|tojson}}
+            {% else %}{{v}}{% endif %}
+          </td>
+        {% endfor %}</tr>{% else %}<tr><td colspan="{{columns|length}}">没有匹配的记录。</td></tr>{% endfor %}
+      </tbody></table>
+    </div>
+    <div class="pager">{% for n,l in [(page-1,'上一页'),(page+1,'下一页')] %}{% if 1<=n<=pages %}<a href="?{{urlencode(dict(viewparams,sort=sort,order=order,page=n))}}">{{l}}</a>{% endif %}{% endfor %}<small>第 {{page}} / {{pages}} 页</small></div>
+  </section>
+</div>
+{% if fullscreen %}
+<script>
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !event.isComposing && !event.defaultPrevented) {
+    document.getElementById("view-toggle").click();
+  }
+});
+</script>
+{% endif %}
+{% endblock %}

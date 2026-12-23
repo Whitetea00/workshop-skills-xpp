@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Workshop · 经营测算 xpp"
+  short_description: "用同一销售包核对竞品逐月毛利，重算不同开卖日期下的首年利润、现金与库存"
+  default_prompt: "使用 $workshop-product-economics-xpp，按候选销售包完成竞品逐款月毛利、自营首年库存利润和逐笔现金测算。"

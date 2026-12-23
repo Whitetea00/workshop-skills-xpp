@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Workshop · 本地研究项目馆 xpp"
+  short_description: "在本地项目馆查看市场调研轮次、全屏数据库、品类百科和调研报告"
+  default_prompt: "使用 $workshop-local-portal-xpp 把已交付的案例更新到本地研究项目馆并验证访问。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Workshop 互联网研究 xpp"
+  short_description: "独立检索消费者经历、替代办法和反例，核实原始出处后交给研究主编"
+  default_prompt: "使用 $workshop-web-research-xpp，在本案站点围绕一个中性问题开展互联网研究，返回有原件的正反判断与缺口。"
